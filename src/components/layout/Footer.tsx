@@ -65,6 +65,7 @@ export const Footer = () => {
                 { label: t('nav.home'), to: '/' },
                 { label: t('nav.all_services'), to: '/servicos' },
                 { label: t('nav.cases'), to: '/cases' },
+                { label: t('nav.guides'), to: '/conteudos' },
                 { label: t('nav.about'), to: '/sobre' },
                 { label: t('nav.contact'), to: '/contato' },
                 { label: language === 'en' ? 'Privacy Policy' : language === 'es' ? 'Privacidad' : 'Privacidade', to: '/privacy' },

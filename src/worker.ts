@@ -1,18 +1,28 @@
 /**
  * Andrade Serviços de Tecnologia - Cloudflare Worker Entry Point
  * Implements:
- * 1. Agent-friendly HTTP 404s with Markdown & HTML bodies
- * 2. Markdown Content Negotiation (acceptmarkdown.com) with Vary: Accept
- * 3. Static Assets Passthrough
+ * 1. Per-route pre-rendered static HTML serving (so every route delivers its own canonical, title, H1 & JSON-LD)
+ * 2. Route-specific Markdown Content Negotiation (acceptmarkdown.com) with Vary: Accept
+ * 3. Agent-friendly HTTP 404s with Markdown & HTML bodies
+ * 4. Static Assets Passthrough
  */
 
 import {
   HOMEPAGE_MARKDOWN,
+  SERVICES_INDEX_MARKDOWN,
+  CASES_INDEX_MARKDOWN,
+  GUIDES_INDEX_MARKDOWN,
   ABOUT_MARKDOWN,
   CONTACT_MARKDOWN,
   PRIVACY_MARKDOWN,
   NOT_FOUND_MARKDOWN,
+  getServiceMarkdown,
+  getCaseMarkdown,
+  getArticleMarkdown,
 } from './server/markdownPages.ts';
+import { servicesData } from './data/services.ts';
+import { casesData } from './data/cases.ts';
+import { articlesData } from './data/articles.ts';
 
 export interface Env {
   ASSETS?: {
@@ -20,16 +30,15 @@ export interface Env {
   };
 }
 
-export const KNOWN_ROUTES = new Set([
+export const KNOWN_ROUTES = new Set<string>([
   '/',
   '/servicos',
-  '/servicos/ai-systems-platforms',
-  '/servicos/geo-seo-optimization',
-  '/servicos/ai-web-applications',
-  '/servicos/ai-agents-automation',
-  '/servicos/ai-consulting-acceleration',
+  ...servicesData.map((s) => `/servicos/${s.id}`),
   '/cases',
   '/clientes',
+  ...casesData.map((c) => `/cases/${c.id}`),
+  '/conteudos',
+  ...articlesData.map((a) => `/conteudos/${a.slug}`),
   '/sobre',
   '/about',
   '/contato',
@@ -54,12 +63,35 @@ export function getMarkdownForRoute(pathname: string): string | null {
   if (pathname === '/about' || pathname === '/sobre') return ABOUT_MARKDOWN;
   if (pathname === '/contact' || pathname === '/contato') return CONTACT_MARKDOWN;
   if (pathname === '/privacy' || pathname === '/privacidade') return PRIVACY_MARKDOWN;
-  if (pathname === '/servicos' || pathname.startsWith('/servicos/')) return HOMEPAGE_MARKDOWN;
-  if (pathname === '/cases' || pathname === '/clientes') return HOMEPAGE_MARKDOWN;
+  if (pathname === '/servicos') return SERVICES_INDEX_MARKDOWN;
+  if (pathname.startsWith('/servicos/')) {
+    const serviceId = pathname.slice('/servicos/'.length);
+    return getServiceMarkdown(serviceId);
+  }
+  if (pathname === '/cases' || pathname === '/clientes') return CASES_INDEX_MARKDOWN;
+  if (pathname.startsWith('/cases/')) {
+    const caseId = pathname.slice('/cases/'.length);
+    return getCaseMarkdown(caseId);
+  }
+  if (pathname === '/conteudos') return GUIDES_INDEX_MARKDOWN;
+  if (pathname.startsWith('/conteudos/')) {
+    const slug = pathname.slice('/conteudos/'.length);
+    return getArticleMarkdown(slug);
+  }
   return null;
 }
 
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function generate404Html(requestedPath: string): string {
+  const safePath = escapeHtml(requestedPath);
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -147,10 +179,11 @@ export function generate404Html(requestedPath: string): string {
   <div class="card">
     <div class="code">404</div>
     <h1>Página Não Encontrada</h1>
-    <p>O recurso solicitado (<code>${requestedPath}</code>) não existe ou foi movido para outro endereço.</p>
+    <p>O recurso solicitado (<code>${safePath}</code>) não existe ou foi movido para outro endereço.</p>
     <div class="links">
       <a href="/" class="btn btn-primary">Voltar ao Início</a>
       <a href="/servicos" class="btn btn-secondary">Ver Serviços</a>
+      <a href="/conteudos" class="btn btn-secondary">Guias Técnicos</a>
       <a href="/contact" class="btn btn-secondary">Contato</a>
     </div>
     <div class="agent-note">
@@ -214,9 +247,8 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     });
   }
 
-  // 4. Handle HTML requests:
+  // 4. Handle HTML requests for unknown routes -> real HTTP 404
   if (!isKnownRoute && !isStaticAsset(pathname)) {
-    // Nonexistent path returns real HTTP 404 status
     return new Response(generate404Html(pathname), {
       status: 404,
       statusText: 'Not Found',
@@ -228,14 +260,25 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     });
   }
 
-  // 5. Valid route requested in HTML -> serve index.html via ASSETS binding or fallback
+  // 5. Valid route requested in HTML -> serve the route-specific pre-rendered HTML file
   if (env.ASSETS) {
-    // Fetch index.html
-    const assetRequest = new Request(new URL('/', request.url).toString(), {
+    const routeAssetPath = pathname === '/' ? '/' : `${pathname}/index.html`;
+    const routeRequest = new Request(new URL(routeAssetPath, request.url).toString(), {
       method: request.method,
       headers: request.headers,
     });
-    const res = await env.ASSETS.fetch(assetRequest);
+
+    let res = await env.ASSETS.fetch(routeRequest);
+
+    // Fallback to root index.html only if a pre-rendered route file is unexpectedly missing
+    if (res.status !== 200 && pathname !== '/') {
+      const fallbackRequest = new Request(new URL('/', request.url).toString(), {
+        method: request.method,
+        headers: request.headers,
+      });
+      res = await env.ASSETS.fetch(fallbackRequest);
+    }
+
     const headers = new Headers(res.headers);
     headers.set('Vary', 'Accept');
     return new Response(res.body, {

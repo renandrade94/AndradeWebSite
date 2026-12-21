@@ -30,6 +30,7 @@ export const Navbar = () => {
     { label: t('nav.home'), to: '/' },
     { label: t('nav.services'), to: '/servicos' },
     { label: t('nav.cases'), to: '/cases' },
+    { label: t('nav.guides'), to: '/conteudos' },
     { label: t('nav.about'), to: '/sobre' },
     { label: t('nav.contact'), to: '/contato' },
   ];

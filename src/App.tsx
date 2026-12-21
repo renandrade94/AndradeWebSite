@@ -17,6 +17,9 @@ import { HomePage } from './pages/HomePage';
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
 const CasesPage = lazy(() => import('./pages/CasesPage').then((m) => ({ default: m.CasesPage })));
+const CaseDetailPage = lazy(() => import('./pages/CaseDetailPage').then((m) => ({ default: m.CaseDetailPage })));
+const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
+const GuideDetailPage = lazy(() => import('./pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
@@ -42,7 +45,10 @@ export function App() {
                 <Route path="/servicos" element={<ServicesPage />} />
                 <Route path="/servicos/:serviceId" element={<ServiceDetailPage />} />
                 <Route path="/cases" element={<CasesPage />} />
+                <Route path="/cases/:caseId" element={<CaseDetailPage />} />
                 <Route path="/clientes" element={<CasesPage />} />
+                <Route path="/conteudos" element={<GuidesPage />} />
+                <Route path="/conteudos/:slug" element={<GuideDetailPage />} />
                 <Route path="/sobre" element={<AboutPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contato" element={<ContactPage />} />

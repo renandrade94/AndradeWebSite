@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Sparkles, CheckCircle, Quote, Layers, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sparkles, CheckCircle, Quote, Layers, ExternalLink, ArrowRight } from 'lucide-react';
 import { casesData, getLocalizedCase } from '../data/cases';
 import { useLanguage } from '../context/LanguageContext';
 import { createWhatsAppUrl } from '../data/companyInfo';
@@ -8,7 +9,6 @@ import { SEO } from '../components/common/SEO';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import connectaLogo from '../assets/images/connectaodonto-symbol.png';
 import souriantLogo from '../assets/images/souriant-logo.png';
-import temperoLogo from '../assets/images/tempero-logo.png';
 import cestariLogo from '../assets/images/instituto-cestari-logo.png';
 
 const isNumericMetric = (val: string) => /^[\d+~<>]+\s*[a-zA-Z%]+$/.test(val.trim());
@@ -19,14 +19,11 @@ export const CasesPage: React.FC = () => {
 
   const filterOptions = [
     { key: 'all', label: t('cases.filter_all') },
-    { key: 'healthtech', label: language === 'en' ? 'Healthtech & Healthcare' : language === 'es' ? 'Healthtech y Salud' : 'Healthtech & Saúde' },
-    { key: 'media', label: 'Audiovisual & Mídia' },
   ];
 
   const getCaseLogo = (caseId: string, fallbackUrl?: string) => {
     if (caseId === 'connectaodonto') return connectaLogo;
     if (caseId === 'souriant-odontologia') return souriantLogo;
-    if (caseId === 'agtemp') return temperoLogo;
     if (caseId === 'instituto-cestari') return cestariLogo;
     return fallbackUrl || '';
   };
@@ -48,7 +45,7 @@ export const CasesPage: React.FC = () => {
           name: `${loc.client} - ${loc.title}`,
           headline: loc.title,
           description: `${loc.challenge} Solução: ${loc.solution}`,
-          url: c.websiteUrl || `${window.location.origin}/cases`,
+          url: `https://tecnologiandrade.com.br/cases/${c.id}`,
           keywords: c.technologies.join(', '),
           creator: {
             '@type': 'Organization',
@@ -68,9 +65,6 @@ export const CasesPage: React.FC = () => {
           "Case ConnectaOdonto",
           "Desenvolvimento ConnectaOdonto",
           "Case Souriant Odontologia",
-          "Case Tempero Produtora Audiovisual",
-          "Case Agtemp",
-          "Case Agtemp Website SEO e CMS",
           "Case Instituto Cestari",
           "Cases de Sucesso Engenharia de Software",
           "Desenvolvimento com Inteligência Artificial",
@@ -194,26 +188,26 @@ export const CasesPage: React.FC = () => {
                           width: 48,
                           height: 48,
                           borderRadius: '12px',
-                          backgroundColor: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'agtemp' || caseItem.id === 'instituto-cestari') ? '#ffffff' : '#181d2b',
-                          border: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'agtemp' || caseItem.id === 'instituto-cestari') ? '1px solid #ffffff' : '1px solid var(--border-hairline)',
+                          backgroundColor: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'instituto-cestari') ? '#ffffff' : '#181d2b',
+                          border: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'instituto-cestari') ? '1px solid #ffffff' : '1px solid var(--border-hairline)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           overflow: 'hidden',
                           flexShrink: 0,
-                          boxShadow: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'agtemp' || caseItem.id === 'instituto-cestari') ? '0 2px 8px rgba(0,0,0,0.25)' : 'none',
+                          boxShadow: (caseItem.id === 'souriant-odontologia' || caseItem.id === 'instituto-cestari') ? '0 2px 8px rgba(0,0,0,0.25)' : 'none',
                         }}
                       >
                         <img
                           src={getCaseLogo(caseItem.id, caseItem.logoUrl)}
                           alt={`Logotipo ${loc.client} - Case Andrade Serviços de Tecnologia`}
-                          width={caseItem.id === 'agtemp' ? 34 : 38}
-                          height={caseItem.id === 'agtemp' ? 34 : 38}
+                          width={38}
+                          height={38}
                           loading="lazy"
                           decoding="async"
                           style={{
-                            width: caseItem.id === 'agtemp' ? 34 : 38,
-                            height: caseItem.id === 'agtemp' ? 34 : 38,
+                            width: 38,
+                            height: 38,
                             objectFit: 'contain',
                           }}
                         />
@@ -268,6 +262,25 @@ export const CasesPage: React.FC = () => {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <Link
+                      to={`/cases/${caseItem.id}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        padding: '0.35rem 0.85rem',
+                        borderRadius: 'var(--radius-full)',
+                        backgroundColor: 'rgba(45, 212, 191, 0.12)',
+                        border: '1px solid #0f766e',
+                        color: '#2dd4bf',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>{language === 'en' ? 'Case Details' : language === 'es' ? 'Ver Detalles' : 'Ler Estudo Completo'}</span>
+                      <ArrowRight size={13} color="#2dd4bf" />
+                    </Link>
                     {caseItem.websiteUrl && (
                       <a
                         href={caseItem.websiteUrl}

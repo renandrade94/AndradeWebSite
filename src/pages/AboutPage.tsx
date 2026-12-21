@@ -8,12 +8,14 @@ import {
   Lock,
   Globe,
   ArrowRight,
+  Building2,
+  CheckCircle2,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { Differentials } from '../components/sections/Differentials';
 import { useLanguage } from '../context/LanguageContext';
-import { createWhatsAppUrl } from '../data/companyInfo';
+import { companyData, createWhatsAppUrl } from '../data/companyInfo';
 
 export const AboutPage = () => {
   const { t } = useLanguage();
@@ -21,15 +23,21 @@ export const AboutPage = () => {
   return (
     <div style={{ paddingTop: 'calc(var(--header-height) + 2rem)', paddingBottom: '6rem', backgroundColor: 'var(--bg-dark-base)' }}>
       <SEO
-        title={t('about.title')}
+        title={t('about.title') + t('about.title_highlight')}
         description={t('about.p1')}
         keywords={[
           "Sobre Andrade Serviços de Tecnologia",
           "História Andrade Serviços de Tecnologia",
           "Engenharia de Software com IA",
-          "Valores e Missão",
+          "CNPJ 35.395.058/0001-66",
           "Conformidade LGPD e GDPR"
         ]}
+        structuredData={{
+          '@type': 'AboutPage',
+          name: 'Sobre a Andrade Serviços de Tecnologia',
+          description: companyData.disambiguatingDescription,
+          mainEntity: { '@id': `${companyData.websiteUrl}/#organization` },
+        }}
       />
 
       <div className="container">
@@ -253,6 +261,70 @@ export const AboutPage = () => {
             </div>
           </div>
         </div>
+
+        {/* Entity Identity & Engineering Leadership (E-E-A-T) */}
+        <section
+          className="glass-card"
+          style={{
+            padding: 'clamp(1.75rem, 4vw, 3rem)',
+            borderRadius: 'var(--radius-lg)',
+            marginBottom: '4rem',
+            backgroundColor: 'var(--bg-dark-surface)',
+            border: '1px solid #0f766e',
+          }}
+        >
+          <div className="grid-2" style={{ gap: '2.25rem', alignItems: 'start' }}>
+            <div>
+              <div className="badge-pill" style={{ marginBottom: '0.85rem' }}>
+                <Building2 size={14} color="#2dd4bf" />
+                <span>Identidade Verificada &amp; Governança</span>
+              </div>
+              <h2 style={{ fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.85rem' }}>
+                {companyData.name}
+              </h2>
+              <p style={{ color: '#cbd5e1', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+                {companyData.disambiguatingDescription}
+              </p>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.9rem', color: '#e2e8f0' }}>
+                <li><strong>Razão Social:</strong> {companyData.legalName}</li>
+                <li><strong>CNPJ:</strong> {companyData.cnpj}</li>
+                <li><strong>Sede:</strong> {companyData.address.full}</li>
+                <li><strong>Domínio Oficial:</strong> {companyData.domain}</li>
+                <li><strong>Horário de Atendimento:</strong> {companyData.workingHours}</li>
+                <li>
+                  <strong>GitHub Oficial:</strong>{' '}
+                  <a href={companyData.leadership.githubUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf', textDecoration: 'none' }}>
+                    github.com/renandrade94
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="badge-pill" style={{ marginBottom: '0.85rem' }}>
+                <Code2 size={14} color="#2dd4bf" />
+                <span>Liderança Técnica &amp; Especialidades</span>
+              </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.45rem' }}>
+                {companyData.leadership.name}
+              </h3>
+              <div style={{ fontSize: '0.86rem', color: '#2dd4bf', fontWeight: 700, marginBottom: '0.85rem' }}>
+                {companyData.leadership.role}
+              </div>
+              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '1.15rem' }}>
+                {companyData.leadership.bio}
+              </p>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                {companyData.leadership.credentials.map((cred, idx) => (
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.88rem', color: '#e2e8f0' }}>
+                    <CheckCircle2 size={16} color="#2dd4bf" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{cred}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {/* Differentials Section */}
         <Differentials />

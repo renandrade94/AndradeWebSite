@@ -53,7 +53,9 @@ Agents can direct users or trigger integrations via the following endpoints:
 ## Machine-Readable Resources
 - **LLM Summary**: https://tecnologiandrade.com.br/llms.txt
 - **LLM Full Knowledge Base**: https://tecnologiandrade.com.br/llms-full.txt
+- **Technical Guides Hub**: https://tecnologiandrade.com.br/conteudos
+- **RSS Feed (Technical Guides)**: https://tecnologiandrade.com.br/rss.xml
 - **Agent Manifest**: https://tecnologiandrade.com.br/.well-known/agent.json
 - **Security Policy (RFC 9116)**: https://tecnologiandrade.com.br/.well-known/security.txt
 - **Sitemap XML**: https://tecnologiandrade.com.br/sitemap.xml
-- **Markdown Negotiation**: Add `Accept: text/markdown` header to any page request.
+- **Markdown Negotiation**: Add `Accept: text/markdown` header to any page request (route-specific Markdown returned for services, case studies, and technical guides).

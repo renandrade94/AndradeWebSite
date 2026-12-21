@@ -34,6 +34,10 @@
   ],
   "endpoints": {
     "homepage": "https://tecnologiandrade.com.br/",
+    "services": "https://tecnologiandrade.com.br/servicos",
+    "cases": "https://tecnologiandrade.com.br/cases",
+    "guides": "https://tecnologiandrade.com.br/conteudos",
+    "rss": "https://tecnologiandrade.com.br/rss.xml",
     "llms_txt": "https://tecnologiandrade.com.br/llms.txt",
     "llms_full_txt": "https://tecnologiandrade.com.br/llms-full.txt",
     "agent_instructions": "https://tecnologiandrade.com.br/.well-known/agent-instructions.md",

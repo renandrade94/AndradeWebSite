@@ -325,14 +325,18 @@ describe('Priority 10 & 11: Brand Name Discoverability & Metadata Completeness',
     assert.match(html, /Andrade Serviços de Tecnologia/, 'Must include full official brand name');
   });
 
-  it('should verify case studies integrity (Agtemp as Website/SEO e CMS and no email)', () => {
+  it('should verify case studies integrity (Agtemp removed, Instituto Cestari present, and no email)', async () => {
     const casesPath = path.join(rootDir, 'src', 'data', 'cases.ts');
     const casesContent = fs.readFileSync(casesPath, 'utf8');
 
-    // Agtemp case verification
-    assert.match(casesContent, /id:\s*'agtemp'/, 'agtemp case must exist');
-    assert.match(casesContent, /badge:\s*'Website\/SEO e CMS'/, 'agtemp badge must be Website/SEO e CMS');
-    assert.match(casesContent, /value:\s*'Website\/SEO e CMS'/, 'agtemp metric solution must be Website/SEO e CMS');
+    // Agtemp must be completely removed
+    assert.doesNotMatch(casesContent, /agtemp|tempero/i, 'agtemp/tempero case must not exist in cases.ts');
+    assert.ok(!KNOWN_ROUTES.has('/cases/agtemp'), '/cases/agtemp must not be in KNOWN_ROUTES');
+    const agtempRes = await handleRequest(
+      new Request('https://tecnologiandrade.com.br/cases/agtemp', { headers: { Accept: 'text/html' } }),
+      {}
+    );
+    assert.equal(agtempRes.status, 404, '/cases/agtemp must return HTTP 404');
 
     // Instituto Cestari verification
     assert.match(casesContent, /id:\s*'instituto-cestari'/, 'instituto-cestari case must exist');
@@ -344,8 +348,141 @@ describe('Priority 10 & 11: Brand Name Discoverability & Metadata Completeness',
     assert.doesNotMatch(casesContent, /contato@tecnologiandrade\.com\.br/);
     const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
     assert.doesNotMatch(indexHtml, /contato@tecnologiandrade\.com\.br/);
+    assert.doesNotMatch(indexHtml, /agtemp|tempero/i);
     const llmsTxt = fs.readFileSync(path.join(rootDir, 'public', 'llms.txt'), 'utf8');
     assert.doesNotMatch(llmsTxt, /contato@tecnologiandrade\.com\.br/);
+    assert.doesNotMatch(llmsTxt, /agtemp|tempero/i);
+  });
+});
+
+describe('Priority 12: Per-Route SSG Pre-Rendering, Unique Canonicals, Raster Logo & Guides', () => {
+  it('should use raster PNG logo (never SVG) in index.html Organization JSON-LD', () => {
+    const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+    const jsonLdMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
+    assert.ok(jsonLdMatch);
+    const schema = JSON.parse(jsonLdMatch[1]);
+    const org = schema['@graph'].find((item: any) =>
+      Array.isArray(item['@type']) ? item['@type'].includes('Organization') : item['@type'] === 'Organization'
+    );
+    assert.ok(org);
+    assert.equal(org.logo?.['@type'], 'ImageObject');
+    assert.match(org.logo?.url, /\/logo\.png$/, 'Organization logo must be raster PNG');
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', 'logo.png')), 'public/logo.png must exist');
+  });
+
+  it('should route HTML requests in Worker to route-specific pre-rendered HTML files', async () => {
+    const requestedUrls: string[] = [];
+    const mockEnv = {
+      ASSETS: {
+        fetch: async (req: Request | string) => {
+          const url = typeof req === 'string' ? req : req.url;
+          requestedUrls.push(new URL(url).pathname);
+          return new Response('<!doctype html><html><body>Pre-rendered</body></html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8' },
+          });
+        },
+      },
+    };
+
+    const req = new Request('https://tecnologiandrade.com.br/servicos/geo-seo-optimization', {
+      headers: { Accept: 'text/html' },
+    });
+    const res = await handleRequest(req, mockEnv);
+    assert.equal(res.status, 200);
+    assert.equal(requestedUrls[0], '/servicos/geo-seo-optimization/index.html');
+  });
+
+  it('should return route-specific Markdown for service, case, and technical guide routes', async () => {
+    const serviceRes = await handleRequest(
+      new Request('https://tecnologiandrade.com.br/servicos/geo-seo-optimization', {
+        headers: { Accept: 'text/markdown' },
+      }),
+      {}
+    );
+    assert.equal(serviceRes.status, 200);
+    const serviceMd = await serviceRes.text();
+    assert.match(serviceMd, /Otimização para IAs e Buscas/);
+    assert.match(serviceMd, /tecnologiandrade\.com\.br\/servicos\/geo-seo-optimization/);
+
+    const caseRes = await handleRequest(
+      new Request('https://tecnologiandrade.com.br/cases/connectaodonto', {
+        headers: { Accept: 'text/markdown' },
+      }),
+      {}
+    );
+    assert.equal(caseRes.status, 200);
+    const caseMd = await caseRes.text();
+    assert.match(caseMd, /Estudo de Caso: ConnectaOdonto/);
+
+    const guideRes = await handleRequest(
+      new Request('https://tecnologiandrade.com.br/conteudos/guia-completo-geo-generative-engine-optimization', {
+        headers: { Accept: 'text/markdown' },
+      }),
+      {}
+    );
+    assert.equal(guideRes.status, 200);
+    const guideMd = await guideRes.text();
+    assert.match(guideMd, /Generative Engine Optimization/);
+    assert.match(guideMd, /Principais Conclusões/);
+  });
+
+  it('should verify pre-rendered dist HTML files have unique self-referencing canonicals and titles (when dist exists)', () => {
+    const distDir = path.join(rootDir, 'dist');
+    if (!fs.existsSync(distDir)) return;
+
+    const routesToCheck = [
+      {
+        path: 'servicos/geo-seo-optimization',
+        expectedCanonical: 'https://tecnologiandrade.com.br/servicos/geo-seo-optimization',
+        expectedH1: 'Otimização para IAs e Buscas (GEO &amp; SEO)',
+      },
+      {
+        path: 'cases/connectaodonto',
+        expectedCanonical: 'https://tecnologiandrade.com.br/cases/connectaodonto',
+        expectedH1: 'Case ConnectaOdonto:',
+      },
+      {
+        path: 'conteudos',
+        expectedCanonical: 'https://tecnologiandrade.com.br/conteudos',
+        expectedH1: 'Guias Técnicos de GEO, SEO &amp; Engenharia com IA',
+      },
+      {
+        path: 'conteudos/guia-completo-geo-generative-engine-optimization',
+        expectedCanonical: 'https://tecnologiandrade.com.br/conteudos/guia-completo-geo-generative-engine-optimization',
+        expectedH1: 'O que é GEO (Generative Engine Optimization)',
+      },
+      {
+        path: 'sobre',
+        expectedCanonical: 'https://tecnologiandrade.com.br/sobre',
+        expectedH1: 'Sobre a Andrade Serviços de Tecnologia',
+      },
+    ];
+
+    for (const r of routesToCheck) {
+      const filePath = path.join(distDir, r.path, 'index.html');
+      assert.ok(fs.existsSync(filePath), `Pre-rendered HTML must exist for ${r.path}`);
+      const html = fs.readFileSync(filePath, 'utf8');
+      assert.ok(
+        html.includes(`<link rel="canonical" href="${r.expectedCanonical}" />`),
+        `Route ${r.path} must have self-referencing canonical ${r.expectedCanonical}`
+      );
+      const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+      assert.ok(h1Match && h1Match[1].includes(r.expectedH1), `Route ${r.path} must have its own route-specific <h1> containing "${r.expectedH1}"`);
+      const ldMatch = html.match(/<script id="json-ld-structured-data"[^>]*>([\s\S]*?)<\/script>/);
+      assert.ok(ldMatch, `Route ${r.path} must include JSON-LD script`);
+      const parsedLd = JSON.parse(ldMatch[1]);
+      const orgNode = parsedLd['@graph'].find((n: any) =>
+        Array.isArray(n['@type']) ? n['@type'].includes('Organization') : n['@type'] === 'Organization'
+      );
+      assert.match(orgNode?.logo?.url || '', /\/logo\.png$/, `Route ${r.path} JSON-LD must use raster PNG logo`);
+    }
+
+    const rssPath = path.join(distDir, 'rss.xml');
+    assert.ok(fs.existsSync(rssPath), 'dist/rss.xml must exist');
+    const rss = fs.readFileSync(rssPath, 'utf8');
+    assert.match(rss, /<rss version="2.0"/);
+    assert.match(rss, /guia-completo-geo-generative-engine-optimization/);
   });
 });
 

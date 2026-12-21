@@ -52,41 +52,46 @@ export const ServiceDetailPage = () => {
     }
   };
 
-  // Structured Data Schema for Google & AI Search (GEO)
-  const serviceSchema = {
-    '@type': 'Service',
-    serviceType: loc.title,
-    provider: {
-      '@type': 'ProfessionalService',
-      name: 'Andrade Serviços de Tecnologia',
-      url: window.location.origin,
-    },
-    description: loc.metaDescription,
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: `${loc.title} Deliverables`,
-      itemListElement: loc.deliverables.map((item, idx) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item,
-        },
-        position: idx + 1,
-      })),
+  // Structured Data Schema for Google & AI Search (GEO) — Service + separate FAQPage node
+  const serviceSchemas: Record<string, unknown>[] = [
+    {
+      '@type': 'Service',
+      serviceType: loc.title,
+      name: loc.title,
+      provider: {
+        '@id': 'https://tecnologiandrade.com.br/#organization',
+      },
+      description: loc.metaDescription,
+      areaServed: ['BR', 'US', 'EU', 'LATAM'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${loc.title} Deliverables`,
+        itemListElement: loc.deliverables.map((item, idx) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: item,
+          },
+          position: idx + 1,
+        })),
+      },
     },
     ...(loc.faqs && loc.faqs.length > 0
-      ? {
-          mainEntity: loc.faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        }
-      : {}),
-  };
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: loc.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div style={{ paddingTop: 'calc(var(--header-height) + 2rem)', paddingBottom: '6rem' }}>
@@ -94,7 +99,7 @@ export const ServiceDetailPage = () => {
         title={loc.metaTitle}
         description={loc.metaDescription}
         keywords={service.tags.concat(['Andrade Serviços de Tecnologia', loc.title, 'GEO', 'IA'])}
-        structuredData={serviceSchema}
+        structuredData={serviceSchemas}
       />
 
       <div className="container">
@@ -405,6 +410,7 @@ export const ServiceDetailPage = () => {
                   >
                     <button
                       type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       style={{
                         width: '100%',
@@ -434,20 +440,18 @@ export const ServiceDetailPage = () => {
                       />
                     </button>
 
-                    {isOpen && (
-                      <div
-                        style={{
-                          padding: '0 1.75rem 1.5rem 1.75rem',
-                          color: 'var(--text-muted)',
-                          fontSize: '0.98rem',
-                          lineHeight: 1.7,
-                          borderTop: '1px solid rgba(255, 255, 255, 0.04)',
-                          paddingTop: '1rem',
-                        }}
-                      >
-                        {faq.answer}
-                      </div>
-                    )}
+                    <div
+                      style={{
+                        display: isOpen ? 'block' : 'none',
+                        padding: '1rem 1.75rem 1.5rem 1.75rem',
+                        color: 'var(--text-muted)',
+                        fontSize: '0.98rem',
+                        lineHeight: 1.7,
+                        borderTop: '1px solid rgba(255, 255, 255, 0.04)',
+                      }}
+                    >
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}
