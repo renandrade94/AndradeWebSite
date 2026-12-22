@@ -8,9 +8,10 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
   const location = useLocation();
   const { t } = useLanguage();
+  const mobileMenuOpen = mobileMenuPath === location.pathname;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,11 +21,8 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  const closeMenu = () => setMobileMenuOpen(false);
+  const closeMenu = () => setMobileMenuPath(null);
+  const toggleMenu = () => setMobileMenuPath((prev) => (prev === location.pathname ? null : location.pathname));
 
   const navRoutes = [
     { label: t('nav.home'), to: '/' },
@@ -176,7 +174,7 @@ export const Navbar = () => {
           <div className="show-mobile-flex" style={{ alignItems: 'center' }}>
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={toggleMenu}
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -264,7 +262,7 @@ export const Navbar = () => {
               style={{ width: '100%', justifyContent: 'center' }}
             >
               <WhatsAppIcon size={16} />
-              <span>Falar no WhatsApp</span>
+              <span>{t('hero.cta_whatsapp')}</span>
             </a>
           </div>
         </div>

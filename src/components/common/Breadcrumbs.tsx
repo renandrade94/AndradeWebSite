@@ -22,47 +22,56 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, marginBottom = 
   ];
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '0.5rem',
-        fontSize: '0.85rem',
-        color: 'var(--text-muted)',
-        marginBottom,
-      }}
-    >
-      {allItems.map((item, index) => {
-        const isLast = index === allItems.length - 1;
-        return (
-          <React.Fragment key={index}>
-            {index > 0 && (
-              <ChevronRight
-                size={14}
-                style={{ color: 'var(--text-muted)', opacity: 0.6, flexShrink: 0 }}
-              />
-            )}
-            {isLast || !item.to ? (
-              <span style={{ color: '#2dd4bf', fontWeight: 600 }}>{item.label}</span>
-            ) : (
-              <Link
-                to={item.to}
-                style={{
-                  color: 'var(--text-muted)',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
-              >
-                {item.label}
-              </Link>
-            )}
-          </React.Fragment>
-        );
-      })}
+    <nav aria-label="Breadcrumb" style={{ marginBottom }}>
+      <ol
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
+          fontSize: '0.85rem',
+          color: 'var(--text-muted)',
+          listStyle: 'none',
+          margin: 0,
+          padding: 0,
+        }}
+      >
+        {allItems.map((item, index) => {
+          const isLast = index === allItems.length - 1;
+          return (
+            <li
+              key={index}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+            >
+              {index > 0 && (
+                <ChevronRight
+                  size={14}
+                  aria-hidden="true"
+                  style={{ color: 'var(--text-muted)', opacity: 0.6, flexShrink: 0 }}
+                />
+              )}
+              {isLast || !item.to ? (
+                <span aria-current="page" style={{ color: '#2dd4bf', fontWeight: 600 }}>
+                  {item.label}
+                </span>
+              ) : (
+                <Link
+                  to={item.to}
+                  style={{
+                    color: 'var(--text-muted)',
+                    textDecoration: 'none',
+                    transition: 'color 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
+                >
+                  {item.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 };

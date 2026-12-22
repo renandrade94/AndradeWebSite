@@ -111,7 +111,7 @@ export const Footer = () => {
           {/* Column 4: Contact Info */}
           <div>
             <h4 style={{ fontSize: '1rem', color: '#ffffff', marginBottom: '1.2rem', letterSpacing: '0.02em' }}>
-              Atendimento Corporativo
+              {language === 'en' ? 'Corporate Support' : language === 'es' ? 'Atención Corporativa' : 'Atendimento Corporativo'}
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem', color: '#cbd5e1' }}>
@@ -127,7 +127,13 @@ export const Footer = () => {
               </li>
               <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.88rem', color: '#cbd5e1' }}>
                 <Globe size={16} color="#2dd4bf" style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span>Atendimento Global (Brasil e exterior)</span>
+                <span>
+                  {language === 'en'
+                    ? 'Global Delivery (Brazil & Worldwide)'
+                    : language === 'es'
+                    ? 'Atención Global (Brasil y exterior)'
+                    : 'Atendimento Global (Brasil e exterior)'}
+                </span>
               </li>
             </ul>
           </div>

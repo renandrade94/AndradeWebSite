@@ -114,13 +114,30 @@ export const InteractiveGeoDemo: React.FC = () => {
         <div className="section-header" style={{ maxWidth: '820px', margin: '0 auto 3rem auto', textAlign: 'center' }}>
           <div className="badge-pill" style={{ marginBottom: '1rem' }}>
             <Search size={13} color="#2dd4bf" />
-            <span>Simulador de Presença Digital &amp; GEO</span>
+            <span>
+              {language === 'en'
+                ? 'Digital Presence & GEO Simulator'
+                : language === 'es'
+                ? 'Simulador de Presencia Digital y GEO'
+                : 'Simulador de Presença Digital & GEO'}
+            </span>
           </div>
           <h2 className="text-section-title" style={{ color: '#ffffff' }}>
-            Como sua empresa é encontrada no <span style={{ color: '#2dd4bf' }}>Google vs IAs</span>
+            {language === 'en'
+              ? 'How your company is found on '
+              : language === 'es'
+              ? 'Cómo encuentran a su empresa en '
+              : 'Como sua empresa é encontrada no '}
+            <span style={{ color: '#2dd4bf' }}>
+              {language === 'en' ? 'Google vs AI' : language === 'es' ? 'Google vs IA' : 'Google vs IAs'}
+            </span>
           </h2>
           <p style={{ color: '#cbd5e1', margin: '0 auto' }}>
-            Não basta ranquear na busca tradicional. Nossas soluções são desenvolvidas para posicionar com autoridade no Google (SEO) e serem recomendadas como fontes oficiais nos motores de busca e assistentes de Inteligência Artificial do mercado (GEO).
+            {language === 'en'
+              ? 'Ranking on traditional search is no longer enough. We engineer platforms designed to rank on Google (SEO) and be cited as authoritative sources across AI search engines (GEO).'
+              : language === 'es'
+              ? 'Posicionar en la búsqueda tradicional ya no basta. Desarrollamos arquitecturas preparadas para destacar en Google (SEO) y ser citadas como fuentes oficiales en buscadores con IA (GEO).'
+              : 'Não basta ranquear na busca tradicional. Nossas soluções são desenvolvidas para posicionar com autoridade no Google (SEO) e serem recomendadas como fontes oficiais nos motores de busca e assistentes de Inteligência Artificial do mercado (GEO).'}
           </p>
         </div>
 
@@ -197,7 +214,7 @@ export const InteractiveGeoDemo: React.FC = () => {
           </span>
           <span className="badge-pill" style={{ fontSize: '0.72rem', padding: '0.2rem 0.6rem' }}>
             <span className="status-dot" />
-            <span>Ao Vivo</span>
+            <span>{language === 'en' ? 'Live' : language === 'es' ? 'En Vivo' : 'Ao Vivo'}</span>
           </span>
         </div>
 
@@ -221,7 +238,7 @@ export const InteractiveGeoDemo: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
                   <Globe size={16} color="#2dd4bf" style={{ flexShrink: 0 }} />
                   <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff', letterSpacing: '0.04em' }}>
-                    Google Search (SEO Tradicional)
+                    {language === 'en' ? 'Google Search (Traditional SEO)' : language === 'es' ? 'Google Search (SEO Tradicional)' : 'Google Search (SEO Tradicional)'}
                   </span>
                 </div>
                 <span
@@ -237,7 +254,7 @@ export const InteractiveGeoDemo: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  1º Lugar Orgânico
+                  {language === 'en' ? 'Top Organic Result' : language === 'es' ? '1.er Lugar Orgánico' : '1º Lugar Orgânico'}
                 </span>
               </div>
 
@@ -326,7 +343,7 @@ export const InteractiveGeoDemo: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  Citação Direta
+                  {language === 'en' ? 'Direct Citation' : language === 'es' ? 'Citación Directa' : 'Citação Direta'}
                 </span>
               </div>
 

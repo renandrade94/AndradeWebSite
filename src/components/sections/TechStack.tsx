@@ -5,18 +5,18 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export const TechStack = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState<boolean>(false);
   const [canScrollRight, setCanScrollRight] = useState<boolean>(false);
 
   const categories = [
-    { id: 'all', label: 'Todas as Tecnologias' },
-    { id: 'ai_models', label: 'Modelos de IA & RAG' },
+    { id: 'all', label: language === 'en' ? 'All Technologies' : language === 'es' ? 'Todas las Tecnologías' : 'Todas as Tecnologias' },
+    { id: 'ai_models', label: language === 'en' ? 'AI Models & RAG' : language === 'es' ? 'Modelos de IA y RAG' : 'Modelos de IA & RAG' },
     { id: 'geo_seo', label: 'GEO & SEO' },
     { id: 'frontend', label: 'Frontend & Web' },
     { id: 'backend', label: 'Backend & APIs' },
-    { id: 'security', label: 'Segurança & LGPD' },
+    { id: 'security', label: language === 'en' ? 'Security & GDPR/LGPD' : language === 'es' ? 'Seguridad y LGPD' : 'Segurança & LGPD' },
   ];
 
   const checkScroll = useCallback(() => {

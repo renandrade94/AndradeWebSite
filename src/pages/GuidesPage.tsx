@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ArrowRight, Clock, Rss } from 'lucide-react';
-import { articlesData, type TechnicalArticle } from '../data/articles';
+import { articlesSummary, type ArticleCategory } from '../data/articlesSummary';
 import { companyData, createWhatsAppUrl } from '../data/companyInfo';
 import { SEO } from '../components/common/SEO';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
@@ -10,9 +10,9 @@ import { useLanguage } from '../context/LanguageContext';
 
 export const GuidesPage = () => {
   const { language, t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<'all' | TechnicalArticle['category']>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | ArticleCategory>('all');
 
-  const categories: Array<'all' | TechnicalArticle['category']> = [
+  const categories: Array<'all' | ArticleCategory> = [
     'all',
     'GEO & AI Search',
     'Engenharia com IA',
@@ -22,8 +22,8 @@ export const GuidesPage = () => {
 
   const filteredArticles =
     selectedCategory === 'all'
-      ? articlesData
-      : articlesData.filter((a) => a.category === selectedCategory);
+      ? articlesSummary
+      : articlesSummary.filter((a) => a.category === selectedCategory);
 
   const hubSchema = {
     '@type': 'CollectionPage',
@@ -33,7 +33,7 @@ export const GuidesPage = () => {
       'Guias técnicos aprofundados, checklists auditáveis e arquiteturas de referência sobre Generative Engine Optimization (GEO), desenvolvimento com IA, agentes RAG e SEO técnico.',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: articlesData.map((article, idx) => ({
+      itemListElement: articlesSummary.map((article, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         item: {

@@ -133,7 +133,8 @@ export const casesData: CaseStudyItem[] = [
   {
     id: 'souriant-odontologia',
     segmentKey: 'healthtech',
-    websiteUrl: 'https://souriantodontologia.com.br',
+    // [TEMPORARY] Domínio souriantodontologia.com.br congelado no Registro.br desde 14/12/2026; reativar após renovação pelo cliente.
+    // websiteUrl: 'https://souriantodontologia.com.br',
     logoUrl: '/images/clients/souriant-logo.png',
     technologies: [
       'React & Vite',

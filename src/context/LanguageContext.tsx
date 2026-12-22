@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext } from 'react';
 
 export type Language = 'pt' | 'en' | 'es';
 
@@ -104,7 +104,7 @@ export const translations = {
     'about.p3': 'Com clientes e projetos executados pelo mundo todo, garantimos total conformidade com a LGPD, padrões internacionais de segurança da informação e uma experiência descomplicada e transparente.',
     'about.stat_experience': 'Anos de Experiência',
     'about.stat_speed': 'Mais Rápido que o Mercado',
-    'about.stat_global': 'Projetos Globais Atendidos',
+    'about.stat_global': 'Proyectos Globales Atendidos',
     'about.stat_compliance': 'Conformidade LGPD & ISO',
 
     // Differentials
@@ -465,7 +465,7 @@ export const translations = {
     'cases.badge': 'Resultados Reales & Casos de Éxito',
     'cases.title': 'Transformación Digital en ',
     'cases.title_highlight': 'Acción',
-    'cases.subtitle': 'Descubra cómo la ingeniería acelerada por IA de Andrade impulsó a empresas líderes com alto rendimiento, ahorro de costos y disponibilidad continua.',
+    'cases.subtitle': 'Descubra cómo la ingeniería acelerada por IA de Andrade impulsó a empresas líderes con alto rendimiento, ahorro de costos y disponibilidad continua.',
     'cases.filter_all': 'Todos los Sectores',
     'cases.challenge': 'El Desafío',
     'cases.solution': 'La Solución de Ingeniería',
@@ -504,7 +504,7 @@ export const translations = {
     'infographic.badge': 'Aceleración de Time-to-Market',
     'infographic.title_p1': 'Lo que antes tomaba meses ',
     'infographic.title_highlight': 'ahora ocurre en días',
-    'infographic.subtitle': 'Vea cómo la evolución tecnológica y la Ingeniería con Inteligência Artificial transformaron el ciclo de creación digital, pasando de años de lentitud a lanzamientos en tiempo récord.',
+    'infographic.subtitle': 'Vea cómo la evolución tecnológica y la Ingeniería con Inteligencia Artificial transformaron el ciclo de creación digital, pasando de años de lentitud a lanzamientos en tiempo récord.',
     'infographic.idea': 'Idea',
     'infographic.market': 'Mercado (Go-Live)',
     'infographic.months_unit': 'Meses',
@@ -540,8 +540,8 @@ export const translations = {
 
     // Services General
     'services.badge': 'Soluciones Inteligentes',
-    'services.title': 'Soluciones de Software e Web com ',
-    'services.title_highlight': 'Inteligência Artificial',
+    'services.title': 'Soluciones de Software y Web con ',
+    'services.title_highlight': 'Inteligencia Artificial',
     'services.subtitle': 'Desde diseño UI/UX hasta ingeniería avanzada: plataformas escalables, automatizaciones inteligentes y arquitecturas optimizadas para ser encontradas por humanos y motores de IA.',
     'services.deliverables_label': 'Principales Entregables:',
     'services.view_details': 'Ver Detalles del Servicio',
@@ -583,7 +583,7 @@ export const translations = {
     'about.p3': 'Con clientes y proyectos ejecutados en todo el mundo, garantizamos total cumplimiento de normas de seguridad, LGPD/GDPR y una comunicación ágil y transparente.',
     'about.stat_experience': 'Años de Experiencia',
     'about.stat_speed': 'Más Rápido que el Mercado',
-    'about.stat_global': 'Projetos Globais Atendidos',
+    'about.stat_global': 'Proyectos Globales Atendidos',
     'about.stat_compliance': 'Normas de Seguridad & LGPD',
 
     // About Page Additions
@@ -592,7 +592,7 @@ export const translations = {
     'about.vision_title': 'Nuestra Visión',
     'about.vision_desc': 'Ser el referente internacional en ingeniería de software con Inteligencia Artificial, reconocido por entregas ultrarrápidas, seguridad estricta y liderazgo en búsquedas por IA.',
     'about.values_title': 'Nuestros Valores',
-    'about.values_desc': 'Transparência radical, velocidad sin sacrificar calidad, seguridad de la información como máxima prioridad y propiedad intelectual 100% del cliente.',
+    'about.values_desc': 'Transparencia radical, velocidad sin sacrificar calidad, seguridad de la información como máxima prioridad y propiedad intelectual 100% del cliente.',
     'about.manifesto_tag': 'Manifiesto de Ingeniería e IA',
     'about.manifesto_title': 'Cómo Desarrollamos Software en la Era de la IA',
     'about.manifesto_c1_title': 'IA en el 100% de los Procesos de Ingeniería',
@@ -615,14 +615,14 @@ export const translations = {
     'diff.card1.desc': 'Su empresa posicionada en lo alto de Google y citada como fuente oficial en los principales motores y asistentes de Inteligencia Artificial del mercado.',
     'diff.card2.title': 'Desarrollo Acelerado por IA',
     'diff.card2.desc': 'Usamos Inteligencia Artificial en el 100% de nuestros flujos de ingeniería, reduciendo los tiempos de entrega hasta un 60%.',
-    'diff.card3.title': 'Resultados Palpables y Simplicidade',
+    'diff.card3.title': 'Resultados Palpables y Simplicidad',
     'diff.card3.desc': 'Sin jerga técnica innecesaria. Nos enfocamos en resultados reales: aumento de conversión, eficiencia y ventas.',
     'diff.card4.title': 'Seguridad de la Información & LGPD',
     'diff.card4.desc': 'Código blindado contra vulnerabilidades, cumplimiento estricto de LGPD/GDPR y privacidad garantizada desde el diseño.',
     'diff.card5.title': 'Alcance Global sin Fronteras',
     'diff.card5.desc': 'Proyectos desarrollados y operados para clientes en Estados Unidos, América Latina, Europa y Brasil.',
     'diff.card6.title': 'Propiedad Intelectual 100% Suya',
-    'diff.card6.desc': 'Todo el código fuente, repositórios e integraciones pertenecen totalmente a su empresa al finalizar la entrega.',
+    'diff.card6.desc': 'Todo el código fuente, repositorios e integraciones pertenecen totalmente a su empresa al finalizar la entrega.',
 
     // Tech Stack
     'tech.badge': 'Nuestro Ecosistema',
@@ -668,55 +668,10 @@ export const translations = {
   },
 };
 
-const LanguageContext = createContext<LanguageContextType>({
+export const LanguageContext = createContext<LanguageContextType>({
   language: 'pt',
   setLanguage: () => {},
   t: (key: string) => key,
 });
-
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        const saved = localStorage.getItem('andrade_lang') as Language;
-        if (saved && (saved === 'pt' || saved === 'en' || saved === 'es')) {
-          return saved;
-        }
-      }
-    } catch {
-      // Ignore Safari private browsing storage restrictions
-    }
-    try {
-      const navLang = typeof navigator !== 'undefined' && navigator.language ? navigator.language.toLowerCase() : 'pt';
-      if (navLang.startsWith('en')) return 'en';
-      if (navLang.startsWith('es')) return 'es';
-    } catch {
-      // Ignore
-    }
-    return 'pt';
-  });
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.setItem('andrade_lang', lang);
-      }
-    } catch {
-      // Ignore Safari private browsing storage restrictions
-    }
-  };
-
-  const t = (key: string): string => {
-    const langDict = translations[language] || translations.pt;
-    return (langDict as Record<string, string>)[key] || (translations.pt as Record<string, string>)[key] || key;
-  };
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
-  );
-};
 
 export const useLanguage = () => useContext(LanguageContext);

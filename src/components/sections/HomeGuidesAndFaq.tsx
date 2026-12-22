@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
-import { articlesData } from '../../data/articles';
+import { articlesSummary } from '../../data/articlesSummary';
 import { homeFaqsByLanguage } from '../../data/homeFaqs';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -9,7 +9,7 @@ export const HomeGuidesAndFaq = () => {
   const { language } = useLanguage();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const faqs = homeFaqsByLanguage[language] || homeFaqsByLanguage.pt;
-  const featuredArticles = articlesData.slice(0, 3);
+  const featuredArticles = articlesSummary.slice(0, 3);
 
   return (
     <>

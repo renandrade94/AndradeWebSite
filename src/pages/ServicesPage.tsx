@@ -133,14 +133,15 @@ export const ServicesPage = () => {
           }}
         >
           {[
-            { id: 'all', label: t('services.filter_all') },
-            { id: 'platforms', label: t('services.filter_platforms') },
-            { id: 'geo', label: t('services.filter_geo') },
-            { id: 'automation', label: t('services.filter_automation') },
+            { id: 'all' as const, label: t('services.filter_all') },
+            { id: 'platforms' as const, label: t('services.filter_platforms') },
+            { id: 'geo' as const, label: t('services.filter_geo') },
+            { id: 'automation' as const, label: t('services.filter_automation') },
           ].map((filter) => (
             <button
               key={filter.id}
-              onClick={() => setActiveFilter(filter.id as any)}
+              type="button"
+              onClick={() => setActiveFilter(filter.id)}
               className="btn"
               style={{
                 background: activeFilter === filter.id ? 'var(--primary-cyan)' : 'rgba(255, 255, 255, 0.04)',
@@ -307,13 +308,27 @@ export const ServicesPage = () => {
         >
           <div className="badge-pill">
             <Layers size={14} color="#2dd4bf" />
-            <span>Precisa de uma Solução Customizada?</span>
+            <span>
+              {language === 'en'
+                ? 'Need a Custom Solution?'
+                : language === 'es'
+                ? '¿Necesita una Solución a Medida?'
+                : 'Precisa de uma Solução Customizada?'}
+            </span>
           </div>
           <h3 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', fontWeight: 800, color: '#ffffff', maxWidth: '700px' }}>
-            Não encontrou exatamente o que procura? Desenvolvemos sob medida.
+            {language === 'en'
+              ? 'Didn’t find exactly what you need? We build custom software.'
+              : language === 'es'
+              ? '¿No encontró exactamente lo que busca? Lo desarrollamos a medida.'
+              : 'Não encontrou exatamente o que procura? Desenvolvemos sob medida.'}
           </h3>
           <p style={{ color: 'var(--text-muted)', maxWidth: '600px', lineHeight: 1.6 }}>
-            Nossa equipe de especialistas em Inteligência Artificial desenha e constrói a solução ideal para os objetivos da sua empresa.
+            {language === 'en'
+              ? 'Our AI software engineering team architects and builds the ideal digital solution tailored to your company goals.'
+              : language === 'es'
+              ? 'Nuestro equipo de especialistas en IA diseña y construye la solución ideal para los objetivos de su empresa.'
+              : 'Nossa equipe de especialistas em Inteligência Artificial desenha e constrói a solução ideal para os objetivos da sua empresa.'}
           </p>
           <a
             href={createWhatsAppUrl('Olá! Gostaria de conversar sobre uma solução customizada de Inteligência Artificial para minha empresa.')}
@@ -323,7 +338,7 @@ export const ServicesPage = () => {
             style={{ textDecoration: 'none' }}
           >
             <WhatsAppIcon size={18} color="#090a0f" />
-            <span>Falar pelo WhatsApp</span>
+            <span>{t('hero.cta_whatsapp')}</span>
           </a>
         </div>
       </div>

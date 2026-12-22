@@ -1,13 +1,16 @@
+import { lazy, Suspense } from 'react';
 import { Hero } from '../components/sections/Hero';
-import { Services } from '../components/sections/Services';
-import { HomeCasesPreview } from '../components/sections/HomeCasesPreview';
-import { SpeedInfographic } from '../components/sections/SpeedInfographic';
-import { InteractiveGeoDemo } from '../components/sections/InteractiveGeoDemo';
-import { HomeGuidesAndFaq } from '../components/sections/HomeGuidesAndFaq';
-import { TechStack } from '../components/sections/TechStack';
 import { SEO } from '../components/common/SEO';
 import { homeFaqsByLanguage } from '../data/homeFaqs';
 import { useLanguage } from '../context/LanguageContext';
+
+// Below-the-fold sections lazy-loaded to keep initial JS bundle lean for LCP/INP
+const Services = lazy(() => import('../components/sections/Services').then((m) => ({ default: m.Services })));
+const HomeCasesPreview = lazy(() => import('../components/sections/HomeCasesPreview').then((m) => ({ default: m.HomeCasesPreview })));
+const SpeedInfographic = lazy(() => import('../components/sections/SpeedInfographic').then((m) => ({ default: m.SpeedInfographic })));
+const InteractiveGeoDemo = lazy(() => import('../components/sections/InteractiveGeoDemo').then((m) => ({ default: m.InteractiveGeoDemo })));
+const HomeGuidesAndFaq = lazy(() => import('../components/sections/HomeGuidesAndFaq').then((m) => ({ default: m.HomeGuidesAndFaq })));
+const TechStack = lazy(() => import('../components/sections/TechStack').then((m) => ({ default: m.TechStack })));
 
 export const HomePage = () => {
   const { language } = useLanguage();
@@ -44,12 +47,14 @@ export const HomePage = () => {
       />
 
       <Hero />
-      <Services />
-      <HomeCasesPreview />
-      <SpeedInfographic />
-      <InteractiveGeoDemo />
-      <HomeGuidesAndFaq />
-      <TechStack />
+      <Suspense fallback={<div style={{ minHeight: '40vh' }} />}>
+        <Services />
+        <HomeCasesPreview />
+        <SpeedInfographic />
+        <InteractiveGeoDemo />
+        <HomeGuidesAndFaq />
+        <TechStack />
+      </Suspense>
     </>
   );
 };

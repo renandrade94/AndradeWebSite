@@ -8,7 +8,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileFloatingBar } from './components/layout/MobileFloatingBar';
 import { ScrollToTop } from './components/common/ScrollToTop';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider } from './context/LanguageProvider';
 
 // Main Landing Page (bundled eagerly for instant Homepage FCP/LCP)
 import { HomePage } from './pages/HomePage';
@@ -34,11 +34,15 @@ export function App() {
       <BrowserRouter>
         <ScrollToTop />
         <div className="app-layout" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+          <a href="#main-content" className="skip-to-content">
+            Pular para o conteúdo principal
+          </a>
+
           {/* Header & Multilingual Navigation */}
           <Navbar />
 
           {/* Dynamic Router Views with Suspense Fallback */}
-          <main style={{ flex: 1 }}>
+          <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
             <Suspense fallback={<div style={{ minHeight: '50vh' }} />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />

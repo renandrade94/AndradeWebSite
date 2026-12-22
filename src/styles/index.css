@@ -107,6 +107,39 @@ a {
   transition: color 0.15s ease;
 }
 
+/* WCAG 2.2 AA Accessible Keyboard Focus Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip to Main Content Link (Keyboard & Screen Readers) */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background-color: #2dd4bf;
+  color: #090a0f;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: top 0.15s ease;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+}
+
 /* Clean, Sober Cards (Zero Neon Glow, Solid Matte Surface) */
 .glass-card {
   background: var(--bg-dark-card);
@@ -222,10 +255,13 @@ a {
   font-weight: 600;
   cursor: pointer;
   border: none;
-  outline: none;
   text-decoration: none;
   transition: all 0.15s ease;
   white-space: nowrap;
+}
+
+.btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .btn-primary {
@@ -253,42 +289,22 @@ a {
   font-size: 0.975rem;
 }
 
-/* Responsive Grids */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .grid-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+/* Responsive section spacing (grid columns defined cleanly mobile-first in responsive.css) */
 @media (max-width: 768px) {
-  .grid-4,
-  .grid-3,
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
   .section-padding {
     padding: 3rem 0;
+  }
+}
+
+/* Respect user preference for reduced motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
